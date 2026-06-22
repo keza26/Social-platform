@@ -72,8 +72,9 @@ SELECT
     posts.content,
 
 FROM posts
-         JOIN user_account ON posts.user_id = user_account.user_id
-         LEFT JOIN likes   ON posts.post_id = likes.post_id;
+         JOIN user_account ON posts.user_id = user_account.user_id,
+         LEFT JOIN likes   ON posts.post_id = likes.post_id,
+         count(likes.like_id) as total likes;
 
 SELECT
     comments.comment_id,
