@@ -73,9 +73,7 @@ SELECT
 
 FROM posts
          JOIN user_account ON posts.user_id = user_account.user_id
-         LEFT JOIN likes   ON posts.post_id = likes.post_id
-GROUP BY posts.post_id, user_account.username, posts.content;
-
+         LEFT JOIN likes   ON posts.post_id = likes.post_id;
 
 SELECT
     comments.comment_id,
